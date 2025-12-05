@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Stock Management</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/add-product.css"> 
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i data-lucide="package" class="icon"></i>
+                    <span class="logo-text">Name Market</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-content">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" 
+                         alt="Admin" class="avatar-real">
+                    <div class="user-info">
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Pemilik Gudang</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-action">Export Stock</button>
+                <button class="btn-action">Import Stock</button>
+                <button class="btn-action btn-primary" id="btnOpenModalSidebar">Add New Product</button>
+                <button class="btn-action btn-logout" id="btnLogout">
+                    <i data-lucide="log-out" class="icon-sm" style="margin-right: 6px;"></i>
+                    Logout
+                </button>
+            </div>
+
+            <div class="bottom-nav">
+                <button class="nav-item active">
+                    <i data-lucide="home" class="nav-icon"></i>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="package" class="nav-icon"></i>
+                    <span class="nav-label">Stock</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="bar-chart-3" class="nav-icon"></i>
+                    <span class="nav-label">Analytics</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="user" class="nav-icon"></i>
+                    <span class="nav-label">Profile</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Stock Management</h1>
+                <p class="page-subtitle">Manage your inventory efficiently</p>
+            </div>
+
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by product name, category...">
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <div class="overview-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Stock Status</h3>
+                        <i data-lucide="activity" class="card-icon"></i>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTotal">0</span>
+                            <span class="stat-label">Total Items</span>
+                        </div>
+                        <div class="stat-item alert">
+                            <span class="stat-value text-red" id="statOut">0</span>
+                            <span class="stat-label">Out of Stock</span>
+                        </div>
+                        <div class="stat-item warning">
+                            <span class="stat-value text-orange" id="statLow">0</span>
+                            <span class="stat-label">Low Stock</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="overview-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Inventory Health</h3>
+                        <i data-lucide="pie-chart" class="card-icon"></i>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTotal2">0</span>
+                            <span class="stat-label">Total SKU</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value text-green" id="statIn">0</span>
+                            <span class="stat-label">Good Stock</span>
+                        </div>
+                        <div class="stat-item warning">
+                            <span class="stat-value text-orange" id="statLow2">0</span>
+                            <span class="stat-label">Needs Reorder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-bottom: 20px;">Available Products</h2>
+
+            <div class="products-grid" id="productsGrid">
+                <div class="loading-state">
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Product</h2>
+                <button class="close-button" id="btnCloseModal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="addForm" class="product-form">
+                <div class="form-section">
+                    <label class="section-title">Product Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="e.g., Gaming Laptop" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Category</label>
+                    <select name="category" class="form-input" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Kitchenware">Kitchenware</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                    <div class="details-grid">
+                        <div>
+                            <label class="detail-label">Stock</label>
+                            <input type="number" name="stock" class="detail-input" placeholder="0" min="0" required>
+                        </div>
+                        <div>
+                            <label class="detail-label">Price (Rp)</label>
+                            <input type="text" id="priceInput" name="price" class="detail-input" placeholder="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Description</label>
+                    <textarea name="description" class="form-textarea" placeholder="Product details..." rows="3"></textarea>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Image</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="imageUpload" class="image-upload-input" accept="image/*">
+                        <label for="imageUpload" class="image-upload-label">
+                            <i data-lucide="upload-cloud"></i>
+                            <span>Click to upload image</span>
+                        </label>
+                        <div id="imagePreviewContainer" class="image-preview" style="display: none;">
+                            <img id="imagePreviewImg" src="" class="preview-image">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btnCancelModal">Cancel</button>
+                    <button type="submit" class="btn-save">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="detailModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Product Details</h2>
+                <button class="close-button" id="btnCloseDetail"><i data-lucide="x"></i></button>
+            </div>
+            <div class="product-detail-body">
+                <div class="detail-image-container">
+                    <img id="detailImage" src="" alt="Detail">
+                </div>
+                <form id="editStockForm">
+                    <input type="hidden" id="detailId">
+                    <h3 id="detailName">Product Name</h3>
+                    <p id="detailCategory">Category</p>
+                    <div class="form-section">
+                        <label class="detail-label">Description</label>
+                        <p id="detailDescription">No description.</p>
+                    </div>
+                    <div class="update-stock-section">
+                        <label>Update Stock (Bulk)</label>
+                        <div class="stock-input-group">
+                            <input type="number" id="detailStockInput" min="0">
+                            <button type="submit" class="btn-update-stock">Update</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

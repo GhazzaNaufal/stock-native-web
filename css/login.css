@@ -1,0 +1,145 @@
+/* --- Reset Standard --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Layout Halaman --- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f4f6; /* Disamakan dengan Dashboard */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  width: 100%;
+}
+
+/* --- Kartu Login --- */
+.login-card {
+  background: #ffffff;
+  border-radius: 16px; /* Lebih rounded biar modern */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 40px; /* Padding lebih lega */
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #e5e7eb;
+}
+
+/* --- Header & Judul --- */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.market-name {
+  color: #1f2937; /* Warna teks gelap modern */
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0;
+  letter-spacing: -0.5px;
+}
+
+/* --- Form Elements --- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background-color: #f9fafb; /* Sedikit abu di dalam input */
+  color: #1f2937;
+}
+
+/* Efek saat input diklik (Focus) */
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb; /* Biru Utama */
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Glow Biru */
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* --- Pesan Error --- */
+.error-message {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #fecaca;
+    margin-bottom: 10px;
+}
+
+/* --- Tombol Login --- */
+.login-button {
+  background-color: #2563eb; /* Warna Biru Royal (Sama kayak Dashboard) */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+.login-button:hover {
+  background-color: #1d4ed8; /* Biru lebih gelap saat hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px;
+    max-width: 100%;
+  }
+  
+  .market-name {
+    font-size: 1.5rem;
+  }
+}
