@@ -8,8 +8,8 @@ include 'koneksi.php';
 // Cek apakah ada data POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // 1. Ambil data teks
-   
+    // 1. Ambil data teks (termasuk user_id)
+    $user_id = $_POST['user_id']; // <--- INI TAMBAHAN PENTING
     $name = $_POST['name'];
     $category = $_POST['category'];
     $stock = $_POST['stock'];
@@ -35,9 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. Masukkan ke Database
-    $query = "INSERT INTO products (name, category, stock, price, description, image_url) 
-              VALUES ('$name', '$category', '$stock', '$price', '$description', '$image_url')";
+    // 3. Masukkan ke Database (Sekarang pakai user_id)
+    $query = "INSERT INTO products (name, category, stock, price, description, image_url, user_id) 
+              VALUES ('$name', '$category', '$stock', '$price', '$description', '$image_url', '$user_id')";
 
     if (mysqli_query($koneksi, $query)) {
         echo json_encode(["status" => "success", "message" => "Produk berhasil ditambahkan"]);
