@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Stock Management</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/analytics.css"> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i data-lucide="package" class="icon"></i>
+                    <span class="logo-text">Name Market</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-content">
+                    <img src="" alt="User" class="avatar-real" id="sidebarAvatar">
+                    <div class="user-info">
+                        <div class="user-name" id="sidebarName">Loading...</div>
+                        <div class="user-role" id="sidebarRole">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="flex: 1;"></div>
+
+            <div class="bottom-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="home" class="nav-icon"></i><span class="nav-label">Home</span>
+                </a>
+                <a href="stock.html" class="nav-item">
+                    <i data-lucide="package" class="nav-icon"></i><span class="nav-label">Stock</span>
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <i data-lucide="bar-chart-3" class="nav-icon"></i><span class="nav-label">Analytics</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i data-lucide="user" class="nav-icon"></i><span class="nav-label">Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Analytics Dashboard</h1>
+                <p class="page-subtitle">Overview of your inventory performance</p>
+            </div>
+
+            <div class="analytics-cards">
+                <div class="card-metric blue">
+                    <span class="metric-label">Total Products</span>
+                    <span class="metric-value" id="metricTotal">0</span>
+                </div>
+                <div class="card-metric green">
+                    <span class="metric-label">Total Stock Value</span>
+                    <span class="metric-value" id="metricValue">Rp 0</span>
+                </div>
+                <div class="card-metric orange">
+                    <span class="metric-label">Low Stock</span>
+                    <span class="metric-value" id="metricLow">0</span>
+                </div>
+                <div class="card-metric red">
+                    <span class="metric-label">Out of Stock</span>
+                    <span class="metric-value" id="metricOut">0</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Products By Category</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Stock Status Distribution</h3>
+                    <div class="chart-container donut-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card wide">
+                    <h3>Product Added Trend (This Year)</h3>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card wide">
+                    <h3>Inventory Value by Category (Assets)</h3>
+                    <div class="chart-container">
+                        <canvas id="valueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/analytics.js"></script>
+</body>
+</html>

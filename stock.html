@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock List - Stock Management</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/add-product.css"> <link rel="stylesheet" href="css/stock.css">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i data-lucide="package" class="icon"></i>
+                    <span class="logo-text">Name Market</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-content">
+                    <img src="" alt="User" class="avatar-real" id="sidebarAvatar">
+                    <div class="user-info">
+                        <div class="user-name" id="sidebarName">Loading...</div>
+                        <div class="user-role" id="sidebarRole">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-action">Export Stock</button>
+                <button class="btn-action">Import Stock</button>
+                <button class="btn-action btn-primary" id="btnOpenModalSidebar">Add New Product</button>
+                <button class="btn-action btn-logout" id="btnLogout">
+                    <i data-lucide="log-out" class="icon-sm" style="margin-right: 6px;"></i>
+                    Logout
+                </button>
+            </div>
+
+            <div style="flex: 1;"></div>
+
+            <div class="bottom-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="home" class="nav-icon"></i><span class="nav-label">Home</span>
+                </a>
+                <a href="stock.html" class="nav-item active">
+                    <i data-lucide="package" class="nav-icon"></i><span class="nav-label">Stock</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i data-lucide="bar-chart-3" class="nav-icon"></i><span class="nav-label">Analytics</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i data-lucide="user" class="nav-icon"></i><span class="nav-label">Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Stock List</h1>
+                <p class="page-subtitle">Manage all your products in one place</p>
+            </div>
+
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search product name, category...">
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <div class="overview-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Stock Status</h3>
+                        <i data-lucide="activity" class="card-icon"></i>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTotal">0</span>
+                            <span class="stat-label">Total Items</span>
+                        </div>
+                        <div class="stat-item alert">
+                            <span class="stat-value text-red" id="statOut">0</span>
+                            <span class="stat-label">Out of Stock</span>
+                        </div>
+                        <div class="stat-item warning">
+                            <span class="stat-value text-orange" id="statLow">0</span>
+                            <span class="stat-label">Low Stock</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="overview-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Inventory Health</h3>
+                        <i data-lucide="pie-chart" class="card-icon"></i>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="statTotal2">0</span>
+                            <span class="stat-label">Total SKU</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value text-green" id="statIn">0</span>
+                            <span class="stat-label">Good Stock</span>
+                        </div>
+                        <div class="stat-item warning">
+                            <span class="stat-value text-orange" id="statLow2">0</span>
+                            <span class="stat-label">Needs Reorder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                        <tr><td colspan="7" style="text-align:center; padding: 20px; color:#9ca3af;">Loading data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Product</h2>
+                <button class="close-button" id="btnCloseModal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="addForm" class="product-form">
+                <div class="form-section">
+                    <label class="section-title">Product Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="e.g., Gaming Laptop" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Category</label>
+                    <select name="category" class="form-input" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Kitchenware">Kitchenware</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                    <div class="details-grid">
+                        <div>
+                            <label class="detail-label">Stock</label>
+                            <input type="number" name="stock" class="detail-input" placeholder="0" min="0" required>
+                        </div>
+                        <div>
+                            <label class="detail-label">Price (Rp)</label>
+                            <input type="text" id="priceInput" name="price" class="detail-input" placeholder="0" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Description</label>
+                    <textarea name="description" class="form-textarea" placeholder="Product details..." rows="3"></textarea>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Image</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="imageUpload" class="image-upload-input" accept="image/*">
+                        <label for="imageUpload" class="image-upload-label">
+                            <i data-lucide="upload-cloud"></i>
+                            <span>Click to upload image</span>
+                        </label>
+                        <div id="imagePreviewContainer" class="image-preview" style="display: none;">
+                            <img id="imagePreviewImg" src="" class="preview-image">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btnCancelModal">Cancel</button>
+                    <button type="submit" class="btn-save">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="editModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Product</h2>
+                <button class="close-button" id="btnCloseEdit"><i data-lucide="x"></i></button>
+            </div>
+            
+            <form id="editForm" class="product-form">
+                <input type="hidden" id="editId" name="id">
+
+                <div class="detail-image-container" style="text-align:center; margin-bottom:15px;">
+                    <img id="editImagePreview" src="" alt="Preview" style="height: 150px; border-radius: 8px; object-fit: cover;">
+                </div>
+
+                <div class="form-section">
+                    <label class="section-title">Product Name</label>
+                    <input type="text" id="editName" name="name" class="form-input" required>
+                </div>
+
+                <div class="form-section">
+                    <label class="section-title">Category</label>
+                    <select id="editCategory" name="category" class="form-input" required>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Kitchenware">Kitchenware</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="details-grid">
+                    <div>
+                        <label class="detail-label">Stock (Bulk Update)</label>
+                        <input type="number" id="editStock" name="stock" class="detail-input" min="0" required>
+                    </div>
+                    <div>
+                        <label class="detail-label">Price (Rp)</label>
+                        <input type="text" id="editPrice" name="price" class="detail-input" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label class="section-title">Description</label>
+                    <textarea id="editDescription" name="description" class="form-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="section-title">Change Image (Optional)</label>
+                    <input type="file" id="editImageInput" name="image" class="form-input" accept="image/*">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btnCancelEdit">Cancel</button>
+                    <button type="submit" class="btn-save">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/stock.js"></script>
+</body>
+</html>

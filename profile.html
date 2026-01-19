@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Stock Management</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css"> <link rel="stylesheet" href="css/add-product.css"> <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i data-lucide="package" class="icon"></i>
+                    <span class="logo-text">Name Market</span>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-content">
+                    <img src="" alt="User" class="avatar-real" id="sidebarAvatar">
+                    <div class="user-info">
+                        <div class="user-name" id="sidebarName">Loading...</div>
+                        <div class="user-role" id="sidebarRole">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="flex: 1;"></div>
+
+            <div class="bottom-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="home" class="nav-icon"></i><span class="nav-label">Home</span>
+                </a>
+                <a href="stock.html" class="nav-item">
+                    <i data-lucide="package" class="nav-icon"></i><span class="nav-label">Stock</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i data-lucide="bar-chart-3" class="nav-icon"></i><span class="nav-label">Analytics</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i data-lucide="user" class="nav-icon"></i><span class="nav-label">Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Admin Profile</h1>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-header-card">
+                    <div class="profile-avatar-wrapper">
+                        <img src="" id="pageAvatar" alt="Profile">
+                    </div>
+                    <div class="profile-header-info">
+                        <h2 id="pageName">...</h2>
+                        <p id="pageRole">...</p>
+                    </div>
+                    <button class="btn-edit-profile" onclick="openEditProfile()">
+                        <i data-lucide="edit-3"></i> Edit Profile
+                    </button>
+                </div>
+
+                <div class="section-label">Profile Information</div>
+                <div class="profile-card">
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="user"></i></div>
+                        <div class="info-content">
+                            <label>Full Name</label>
+                            <div class="info-value" id="infoName">...</div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="mail"></i></div>
+                        <div class="info-content">
+                            <label>Email Address</label>
+                            <div class="info-value" id="infoEmail">...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-label">Role</div>
+                <div class="profile-card">
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="shield"></i></div>
+                        <div class="info-content">
+                            <label>Role</label>
+                            <div class="info-value" id="infoRole">...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-label">Security</div>
+                <div class="profile-card click-card" onclick="openChangePassword()">
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="lock"></i></div>
+                        <div class="info-content">
+                            <label>Change Password</label>
+                            <div class="info-sub">Update your password to keep account secure</div>
+                        </div>
+                        <div class="arrow-icon"><i data-lucide="chevron-right"></i></div>
+                    </div>
+                </div>
+
+                <button class="btn-big-edit" onclick="openEditProfile()">
+                    <i data-lucide="edit"></i> Edit Profile Information
+                </button>
+
+                <button class="btn-big-logout" id="btnPageLogout">
+                    <i data-lucide="log-out"></i> Logout
+                </button>
+
+                <div class="profile-footer">
+                    <div class="status-box">
+                        <span class="status-label">Account Status:</span> 
+                        <span class="status-active">Active</span>
+                    </div>
+                    <div class="last-login" id="lastLoginTxt">Last login: Today</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEditProfile" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profile</h2>
+                <button class="close-button" onclick="closeModals()"><i data-lucide="x"></i></button>
+            </div>
+            <form id="formEditProfile">
+                <div class="detail-image-container" style="text-align:center; margin-bottom:15px;">
+                    <img id="previewEditAvatar" src="" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0;">
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Change Photo</label>
+                    <input type="file" id="inputAvatar" name="avatar" class="form-input" accept="image/*">
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Full Name</label>
+                    <input type="text" id="inputName" name="full_name" class="form-input" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Email Address</label>
+                    <input type="email" id="inputEmail" name="email" class="form-input" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModals()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalChangePassword" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Change Password</h2>
+                <button class="close-button" onclick="closeModals()"><i data-lucide="x"></i></button>
+            </div>
+            <form id="formChangePassword">
+                <div class="form-section">
+                    <label class="section-title">Current Password</label>
+                    <input type="password" id="oldPass" class="form-input" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">New Password</label>
+                    <input type="password" id="newPass" class="form-input" required>
+                </div>
+                <div class="form-section">
+                    <label class="section-title">Confirm New Password</label>
+                    <input type="password" id="confirmPass" class="form-input" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModals()">Cancel</button>
+                    <button type="submit" class="btn-save">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>
