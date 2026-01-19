@@ -2,28 +2,47 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Inisialisasi Ikon Lucide
     lucide.createIcons();
 
-    // 2. Cek Status Login & Ambil Data User
+    // 2. Cek Status Login
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     const userId = localStorage.getItem('user_id');
-    const fullName = localStorage.getItem('full_name');
-    const role = localStorage.getItem('role');
 
     if (isLoggedIn !== 'true' || !userId) {
         window.location.href = 'index.html';
         return;
     }
 
-    // Update Tampilan Profil di Sidebar
-    if(fullName) document.querySelector('.user-name').textContent = fullName;
-    if(role) document.querySelector('.user-role').textContent = role;
-
     // --- KONFIGURASI (CONFIG) ---
     const API_URL = 'http://localhost/api-stock/'; 
     let allProducts = []; 
     let imageFile = null; 
 
-    // --- AMBIL ELEMEN HTML (DOM SELECTORS) ---
-    // Dashboard Elements
+    // --- AUTO-UPDATE SIDEBAR PROFILE (DARI DB) ---
+    async function loadSidebarProfile() {
+        try {
+            const res = await fetch(`${API_URL}get_profile.php?id=${userId}`);
+            const result = await res.json();
+            
+            if (result.status === 'success') {
+                const user = result.data;
+                // Update Teks (Pakai Class karena di dashboard.html tidak ada ID)
+                document.querySelector('.user-name').textContent = user.full_name;
+                document.querySelector('.user-role').textContent = user.role;
+                
+                // Update Foto
+                const avatar = user.avatar_url || 'https://via.placeholder.com/150';
+                document.querySelector('.avatar-real').src = avatar;
+                
+                // Simpan update ke localStorage
+                localStorage.setItem('full_name', user.full_name);
+                localStorage.setItem('role', user.role);
+            }
+        } catch (error) {
+            console.error("Gagal load profil sidebar:", error);
+        }
+    }
+    loadSidebarProfile(); // Panggil fungsi ini
+
+    // --- AMBIL ELEMEN HTML ---
     const productsGrid = document.getElementById('productsGrid');
     const searchInput = document.getElementById('searchInput');
     const btnLogout = document.getElementById('btnLogout');
@@ -54,12 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const imagePreviewContainer = document.getElementById('imagePreviewContainer');
     const imagePreviewImg = document.getElementById('imagePreviewImg');
 
-    // --- FUNGSI UTAMA (MAIN FUNCTIONS) ---
+    // --- FUNGSI UTAMA ---
 
-    // 1. Ambil Data dari Database (Read) - KHUSUS USER ID INI
     async function fetchProducts() {
         try {
-            // Update URL: Kirim parameter user_id
+            // Filter Produk Berdasarkan User ID
             const response = await fetch(`${API_URL}get_products.php?user_id=${userId}`);
             const data = await response.json();
             
@@ -72,7 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. Tampilkan Data ke HTML (Render)
     function renderProducts(products) {
         productsGrid.innerHTML = '';
 
@@ -130,7 +147,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lucide.createIcons();
     }
 
-    // 3. Hitung Statistik Stok
     function calculateStats(products) {
         const total = products.length;
         const outStock = products.filter(p => parseInt(p.stock) === 0).length;
@@ -145,9 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('statIn').textContent = inStock;
     }
 
-    // --- AKSI GLOBAL (Window Scope) ---
-
-    // 1. Hapus Produk
     window.deleteProduct = async (id) => {
         if(confirm('Yakin ingin menghapus produk ini permanen?')) {
             try {
@@ -168,7 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 2. Update Stok Cepat
     window.quickUpdateStock = async (id, newStock) => {
         if (newStock < 0) return; 
 
@@ -189,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 3. Buka Modal Detail
     window.openDetailModal = (id) => {
         const product = allProducts.find(p => p.id == id);
         if(!product) return;
@@ -204,16 +215,12 @@ document.addEventListener('DOMContentLoaded', () => {
         modalDetail.style.display = 'flex';
     };
 
-    // --- EVENT LISTENERS ---
-
-    // 1. Search
     searchInput.addEventListener('input', (e) => {
         const keyword = e.target.value.toLowerCase();
         const filtered = allProducts.filter(p => p.name.toLowerCase().includes(keyword));
         renderProducts(filtered);
     });
 
-    // 2. Close Modals
     const closeAllModals = () => {
         modalAdd.style.display = 'none';
         modalDetail.style.display = 'none';
@@ -227,7 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btnCancelAdd.onclick = closeAllModals;
     btnCloseDetail.onclick = closeAllModals;
 
-    // 3. Format Rupiah
     const formatRupiah = (angka) => {
         let number_string = angka.replace(/[^0-9]/g, '').toString();
         let sisa = number_string.length % 3;
@@ -244,7 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
         this.value = formatRupiah(this.value);
     });
 
-    // 4. Image Preview
     imageUpload.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
@@ -258,15 +263,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Submit Add Product (UPDATED: SEND USER_ID)
     addForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(addForm);
         
         let rawPrice = priceInput.value.replace(/\./g, '').replace(',', '.');
         formData.set('price', rawPrice);
-        
-        // PENTING: Tambahkan ID user biar masuk ke akun dia
         formData.append('user_id', userId); 
 
         if (imageFile) formData.append('image', imageFile);
@@ -291,7 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 6. Submit Edit Stock
     editStockForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = document.getElementById('detailId').value;
@@ -301,18 +302,10 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Stok berhasil diupdate!');
     });
 
-    // 7. Logout
     btnLogout.addEventListener('click', () => {
-        // Hapus semua data user dari LocalStorage
-        localStorage.removeItem('isLoggedIn');
-        localStorage.removeItem('user_id');
-        localStorage.removeItem('username');
-        localStorage.removeItem('full_name');
-        localStorage.removeItem('role');
-        
+        localStorage.clear();
         window.location.href = 'index.html';
     });
 
-    // --- INIT ---
     fetchProducts();
 });

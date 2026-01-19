@@ -4,23 +4,40 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Cek Login
     const isLoggedIn = localStorage.getItem('isLoggedIn');
     const userId = localStorage.getItem('user_id');
-    const fullName = localStorage.getItem('full_name');
-    const role = localStorage.getItem('role');
 
     if (isLoggedIn !== 'true' || !userId) {
         window.location.href = 'index.html';
         return;
     }
 
-    // 2. Set Sidebar Info
-    if(fullName) document.getElementById('sidebarName').textContent = fullName;
-    if(role) document.getElementById('sidebarRole').textContent = role;
-    document.getElementById('sidebarAvatar').src = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80';
-
     // --- CONFIG ---
     const API_URL = 'http://localhost/api-stock/';
     let allProducts = [];
     let imageFile = null;
+
+    // --- AUTO-UPDATE SIDEBAR PROFILE (DARI DB) ---
+    async function loadSidebarProfile() {
+        try {
+            const res = await fetch(`${API_URL}get_profile.php?id=${userId}`);
+            const result = await res.json();
+            
+            if (result.status === 'success') {
+                const user = result.data;
+                // Di stock.html kita pakai ID
+                document.getElementById('sidebarName').textContent = user.full_name;
+                document.getElementById('sidebarRole').textContent = user.role;
+                
+                const avatar = user.avatar_url || 'https://via.placeholder.com/150';
+                document.getElementById('sidebarAvatar').src = avatar;
+                
+                localStorage.setItem('full_name', user.full_name);
+                localStorage.setItem('role', user.role);
+            }
+        } catch (error) {
+            console.error("Gagal load profil sidebar:", error);
+        }
+    }
+    loadSidebarProfile(); // Panggil
 
     // --- DOM ELEMENTS ---
     const tableBody = document.getElementById('stockTableBody');
@@ -32,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCloseAdd = document.getElementById('btnCloseModal');
     const btnCancelAdd = document.getElementById('btnCancelModal');
     const addForm = document.getElementById('addForm');
-    const priceInputAdd = document.getElementById('priceInput'); // Input harga di form Add
+    const priceInputAdd = document.getElementById('priceInput'); 
     const imageUploadAdd = document.getElementById('imageUpload');
 
-    // Modal Edit (BARU)
+    // Modal Edit
     const modalEdit = document.getElementById('editModalOverlay');
     const btnCloseEdit = document.getElementById('btnCloseEdit');
     const btnCancelEdit = document.getElementById('btnCancelEdit');
@@ -57,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 4. Render Table (UPDATE: TAMBAH TOMBOL EDIT)
     function renderTable(products) {
         tableBody.innerHTML = '';
 
@@ -101,7 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
         lucide.createIcons();
     }
 
-    // 5. Calculate Stats
     function calculateStats(products) {
         const total = products.length;
         const outStock = products.filter(p => parseInt(p.stock) === 0).length;
@@ -116,27 +131,21 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('statIn').textContent = inStock;
     }
 
-    // --- MODAL & FORM LOGIC ---
-
-    // Function Close Semua Modal
     const closeAllModals = () => {
         modalAdd.style.display = 'none';
-        modalEdit.style.display = 'none'; // Tutup Modal Edit
+        modalEdit.style.display = 'none'; 
         addForm.reset();
-        editForm.reset(); // Reset Form Edit
+        editForm.reset(); 
         imageFile = null;
     }
 
-    // Event Listeners Modal Add
     btnOpenAdd.onclick = () => modalAdd.style.display = 'flex';
     btnCloseAdd.onclick = closeAllModals;
     btnCancelAdd.onclick = closeAllModals;
     
-    // Event Listeners Modal Edit
     btnCloseEdit.onclick = closeAllModals;
     btnCancelEdit.onclick = closeAllModals;
 
-    // --- LOGIC FORMAT RUPIAH ---
     const formatRupiah = (angka) => {
         let number_string = angka.replace(/[^0-9]/g, '').toString();
         let sisa = number_string.length % 3;
@@ -152,7 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
     priceInputAdd.addEventListener('input', function(e) { this.value = formatRupiah(this.value); });
     editPriceInput.addEventListener('input', function(e) { this.value = formatRupiah(this.value); });
 
-    // --- LOGIC ADD PRODUCT ---
     imageUploadAdd.addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
@@ -185,18 +193,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (err) { alert('Error koneksi.'); }
     });
 
-    // --- LOGIC EDIT PRODUCT (BARU) ---
-    
-    // 1. Fungsi Buka Modal Edit (Dipanggil dari HTML onclick)
     window.openEditModal = (id) => {
         const product = allProducts.find(p => p.id == id);
         if (!product) return;
 
-        // Isi form dengan data yang ada
         document.getElementById('editId').value = product.id;
         document.getElementById('editName').value = product.name;
         document.getElementById('editCategory').value = product.category;
-        document.getElementById('editStock').value = product.stock; // Bulk Stock Value
+        document.getElementById('editStock').value = product.stock; 
         document.getElementById('editPrice').value = parseInt(product.price).toLocaleString('id-ID');
         document.getElementById('editDescription').value = product.description;
         document.getElementById('editImagePreview').src = product.image_url;
@@ -204,12 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
         modalEdit.style.display = 'flex';
     };
 
-    // 2. Submit Form Edit
     editForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(editForm);
-        
-        // Bersihkan format Rupiah
         let rawPrice = editPriceInput.value.replace(/\./g, '').replace(',', '.');
         formData.set('price', rawPrice);
 
@@ -223,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (result.status === 'success') {
                 alert('Produk berhasil diupdate!');
                 closeAllModals();
-                fetchProducts(); // Refresh tabel
+                fetchProducts(); 
             } else {
                 alert('Gagal: ' + result.message);
             }
@@ -233,7 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- GLOBAL ACTIONS ---
     window.deleteProduct = async (id) => {
         if(confirm('Delete this product permanently?')) {
             try {
@@ -248,13 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Logout
     document.getElementById('btnLogout').addEventListener('click', () => {
         localStorage.clear();
         window.location.href = 'index.html';
     });
 
-    // Search
     searchInput.addEventListener('input', (e) => {
         const keyword = e.target.value.toLowerCase();
         const filtered = allProducts.filter(p => 
@@ -264,6 +262,5 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTable(filtered);
     });
 
-    // Init
     fetchProducts();
 });

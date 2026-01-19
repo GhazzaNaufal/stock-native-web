@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 17, 2026 at 03:15 PM
+-- Generation Time: Jan 19, 2026 at 08:54 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -57,7 +57,7 @@ INSERT INTO `products` (`id`, `user_id`, `name`, `category`, `stock`, `price`, `
 (11, 1, 'Classic Denim Jacket', 'Clothing', 6, 450000.00, 'Jaket jeans klasik yang cocok untuk gaya kasual.', 'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
 (12, 2, 'White Running Sneakers', 'Clothing', 10, 1125000.00, 'Sepatu lari putih desain sporty dan ringan.', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
 (13, 1, 'Business Strategy Book', 'Books', 25, 270000.00, 'Buku panduan strategi bisnis untuk pemula.', 'https://images.unsplash.com/photo-1553484771-371a605b060b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8QnVzaW5lc3MlMjBCb29rfGVufDB8fDB8fHww', '2025-11-27 16:38:52'),
-(14, 2, 'Coding & Algorithms', 'Books', 6, 900000.00, 'Buku tebal referensi lengkap pemrograman modern.', 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
+(14, 2, 'Coding & Algorithms', 'Books', 6, 910000.00, 'Buku tebal referensi lengkap pemrograman modern.', 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
 (15, 1, 'Financial Freedom', 'Books', 0, 225000.00, 'Buku motivasi tentang kebebasan finansial.', 'https://images.unsplash.com/photo-1550399105-c4db5fb85c18?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
 (16, 1, 'Yoga Mat & Equipment', 'Sports', 100, 300000.00, 'Perlengkapan yoga lengkap dengan matras gulung.', 'https://images.unsplash.com/photo-1599447292180-45fd84092ef0?auto=format&fit=crop&w=600&q=80', '2025-11-27 16:38:52'),
 (17, 1, 'Tennis Racket Set', 'Sports', 7, 675000.00, 'Raket tenis profesional dengan bola.', 'https://plus.unsplash.com/premium_photo-1723924861073-5764741be57c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8VGVubmlzJTIwUmFja2V0JTIwU2V0fGVufDB8fDB8fHww', '2025-11-27 16:38:52'),
@@ -74,6 +74,8 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   `full_name` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `avatar_url` varchar(255) DEFAULT NULL,
   `role` varchar(50) DEFAULT 'Admin',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -82,9 +84,9 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `full_name`, `role`, `created_at`) VALUES
-(1, 'admin1', 'admin123', 'Mirza Admin', 'Warehouse Manager', '2026-01-17 13:05:41'),
-(2, 'admin2', 'admin123', 'Ghazza Staff', 'Staff Gudang', '2026-01-17 13:05:41');
+INSERT INTO `users` (`id`, `username`, `password`, `full_name`, `email`, `avatar_url`, `role`, `created_at`) VALUES
+(1, 'admin1', 'admin123', 'Mirza Gogel', 'mirza@namemarket.com', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80', 'Warehouse Manager', '2026-01-17 13:05:41'),
+(2, 'admin2', 'admin123', 'Ghazza Staff', 'ghazza@namemarket.com', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80', 'Staff Gudang', '2026-01-17 13:05:41');
 
 --
 -- Indexes for dumped tables
@@ -112,7 +114,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `users`
