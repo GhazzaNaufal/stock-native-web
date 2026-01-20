@@ -22,7 +22,7 @@ if (isset($data->id) && isset($data->old_password) && isset($data->new_password)
     if ($check && mysqli_num_rows($check) > 0) {
         $user = mysqli_fetch_assoc($check);
 
-        // Validasi Password Lama (Plain Text sesuai sistem kamu)
+        // Validasi Password Lama (Plain Text)
         if ($user['password'] === $old) {
             
             // Update ke Password Baru

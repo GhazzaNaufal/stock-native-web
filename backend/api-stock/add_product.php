@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
             // Jika berhasil upload, simpan URL lengkapnya
-            // Ganti 'localhost' sesuai server kamu jika nanti online
+            // Ganti 'localhost' sesuai server jika nanti online
             $image_url = "http://localhost/api-stock/" . $target_file;
         } else {
             echo json_encode(["status" => "error", "message" => "Gagal upload gambar"]);
